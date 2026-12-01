@@ -827,3 +827,313 @@ At every master build:
 5. Preserve old mappings for audit; do not silently rewrite historical certification records.
 
 **Research status:** official reference pages checked on 2026-11-30. This is a standards review, not an implementation audit or certification.
+
+
+---
+
+## 20. NEXUS Ω∞ SOVEREIGN INTEGRITY & EVOLUTION CONTROL PLANE (SIECP)
+
+**Classification:** Cross-cutting integrity and assurance control plane  
+**Mission:** Continuously establish whether the platform's architecture, capabilities, authority boundaries, data, executions, evidence, resilience and evolution remain internally coherent and externally defensible.  
+**Operating posture:** Observe continuously; evaluate independently where possible; fail closed on critical uncertainty; never self-authorize; preserve the canonical kernel, policy authority, registry, runtime and evidence ledger.
+
+### 20.1 Architectural position and authority boundary
+
+The SIECP is a cross-cutting assurance plane spanning the Experience, Intelligence, Capability, Execution, Trust, Evidence, Data, Operations and Evolution planes. It is not a second kernel, a second capability registry, a parallel policy engine, a replacement execution runtime or a self-appointed certification authority.
+
+Mandatory authority rules:
+
+- The canonical server-side Policy Decision Point (PDP) remains the sole authority for authorization decisions and grants.
+- The canonical Execution Gateway and execution spine remain the only route to execution.
+- The canonical Capability Registry remains the source of registered capability identity and lifecycle.
+- The canonical Evidence Ledger remains the authoritative evidence store.
+- The SIECP may emit findings, risk assessments, integrity holds and machine-readable gate evaluations through typed interfaces.
+- The SIECP MUST NOT mint grants, approve its own findings, elevate privileges, bypass a policy denial, mutate its own trust configuration or directly invoke arbitrary executors.
+- A SIECP BLOCK/HOLD result may prevent progression through an existing gate. A SIECP PASS is not an authorization grant and does not override the PDP, human approval, or any stricter control.
+- No SIECP component may certify itself. High-assurance claims require an independent verifier operating with separately controlled identity, code path and evidence access.
+- If the SIECP is unavailable, stale, internally inconsistent or unable to verify a critical invariant, the affected high-risk operation or promotion MUST fail closed. Explicitly designated low-risk read-only functions may continue only under a documented degraded-mode policy.
+
+### 20.2 Nine assurance domains
+
+Implement the following as logical modules behind one versioned SIECP contract. Reuse existing NEXUS services and adapters; do not create duplicate authorities.
+
+**A. Authority and architecture integrity**
+- Discover all kernels, registries, policy decision points, grant issuers, task runtimes, ledgers, certification services and execution gateways.
+- Identify components that claim canonical authority, including aliases, forks, shadow registries, fallback paths and legacy services.
+- Enforce a reviewed authority map with exactly one canonical authority per governed responsibility.
+- Detect split-brain state, divergent registry versions, conflicting policy versions, stale adapters, circular trust and unapproved authority changes.
+- Require signed or otherwise authenticated ownership records for authority-map changes; require human review for changes to trust roots.
+
+**B. Capability and executor integrity**
+- For every registered capability/action, resolve its exact implementation reference, runtime adapter, input/output contract, permission requirements, risk tier, target constraints, tests and evidence.
+- Distinguish catalog presence, code presence, runtime wiring, successful execution and verified outcome.
+- Detect orphan catalog entries, phantom executors, unreachable implementations, dead routes, unreferenced code, duplicate action IDs and implementation drift.
+- Confirm that the executor invoked is the executor bound to the approved capability version and artifact digest.
+- Treat missing adapters, ambiguous mappings, stale contracts and untested derived actions as NOT_PROVEN; never infer executability from a name or manifest.
+
+**C. Authorization and delegation integrity**
+- Verify that every execution is bound to a trusted server-authenticated principal, tenant, task, capability, action, target, resource scope, policy version, approval, expiry and evidence correlation ID.
+- Revalidate grants immediately before side effects and reject revoked, expired, replayed, overbroad, mismatched or ambiguous grants.
+- Trace agent-to-agent delegation chains and reject privilege amplification, identity substitution, confused-deputy paths and client/model-supplied authority claims.
+- Confirm that the PDP—not the model, planner, UI, SIECP or client—made the authorization decision.
+- Verify denial semantics by asserting both a denial result and zero unauthorized side effects.
+
+**D. Data and source integrity**
+- Track source identity, acquisition time, observation time, retrieval time, license/terms, classification, integrity digest, transformation lineage, retention and freshness policy.
+- Detect stale, revoked, poisoned, contradictory, incomplete, synthetic or untraceable inputs.
+- Distinguish OBSERVED, DERIVED, INFERRED, SIMULATED, SYNTHETIC, UNKNOWN and NOT_PROVEN values at field and artifact level where practical.
+- Apply source-specific freshness windows; never use one global freshness threshold for all data types.
+- Treat hashes as byte-integrity evidence only, not proof of source truth, correctness, legality or freshness.
+- Block claims whose required source provenance or temporal validity is absent.
+
+**E. Evidence and verification integrity**
+- Bind evidence to exact source revision, artifact digest, configuration, dependency set, execution environment, policy version, contract version, inputs, outputs and timestamps.
+- Verify evidence signatures, subject digests, lineage, ledger inclusion and revocation status where applicable.
+- Detect fabricated maturity labels, missing raw outputs, circular verification, self-attestation, evidence substitution, stale attestations and mismatched build provenance.
+- Keep implementation, static analysis, compilation, sandbox execution, tests, output verification, reproduction, independent verification and certification as separate stages.
+- Require independent verification to use a distinct verifier identity and a separately checkable source of truth.
+- A cryptographic digest establishes identity of bytes; it does not establish correctness, safety or truth.
+
+**F. Change-impact and regression integrity**
+- Before accepting a code, schema, policy, model, provider, dependency or configuration change, compute its affected dependency closure.
+- Identify impacted capabilities, APIs, tenants, data contracts, trust boundaries, UI controls, workflows, benchmarks and evidence records.
+- Require targeted regression tests plus mandatory security and contract tests for impacted boundaries.
+- Compare against a recorded baseline; detect capability regressions, newly reachable privilege paths, reduced test coverage, changed semantics and weakened failure behavior.
+- Require explicit migration and rollback plans for changes to canonical authorities or persistent data.
+- Do not allow a local improvement to conceal degradation elsewhere; report both gains and regressions.
+
+**G. Resilience and recovery integrity**
+- Verify durable task checkpoints, idempotency, lease expiry, bounded retries, cancellation, dead-letter handling, backup integrity, restore procedures and rollback paths.
+- Test emergency-stop propagation, queue cancellation and active-worker suspension using safe test environments.
+- Detect single points of failure, correlated failure domains, unbounded retry loops, poisoned recovery state and incomplete compensations.
+- Require recovery evidence from an actual restore or rollback exercise; a documented procedure alone is not proof.
+- Preserve failed attempts and recovery outcomes in the canonical evidence ledger.
+
+**H. Benchmark and performance integrity**
+- Require a declared workload, dataset provenance, environment, hardware/software versions, baseline, measurement method, repetitions, statistical treatment and raw measurements.
+- Detect cherry-picked runs, changed workloads, warm-cache bias, benchmark leakage, incomparable environments and unreported resource costs.
+- Report p50/p95/p99, throughput, error rate, resource use and cost where relevant; include uncertainty and limitations.
+- Distinguish analytic complexity from empirical scaling.
+- Require independent reproduction before using BENCHMARK_REPRODUCED or equivalent maturity states.
+- Never create a single opaque “sovereignty score” or weighted average that can hide a critical failed control. Use a multidimensional assurance vector and explicit blocking gates.
+
+**I. Controlled evolution integrity**
+- Detect capability gaps, contract drift, duplicated functionality, emerging failure patterns and opportunities for safe composition.
+- Generate proposals with expected benefit, affected dependencies, risk, resource budget, falsifiable acceptance criteria and rollback strategy.
+- Compare proposed combinations against standalone components and uncoupled baselines; require ablation evidence for synergy claims.
+- Keep proposals in DISCOVERED / PROPOSED / NOT_TESTED until implemented and verified through the canonical lifecycle.
+- Never permit generated code, agents or optimization loops to grant themselves authority, alter policy, approve changes, merge protected branches or deploy to production.
+
+### 20.3 Continuous assurance control loop
+
+Implement an event-driven loop supplemented by scheduled full reconciliations:
+
+1. **Observe:** consume canonical registry events, task lifecycle events, policy decisions, build attestations, evidence-ledger events, telemetry and approved provider-health signals.
+2. **Normalize:** validate schemas, identity, timestamps, tenant scope, source provenance and event ordering.
+3. **Reconcile:** compare observed reality with canonical architecture maps, capability contracts, policy versions, expected dependencies and declared state.
+4. **Analyze:** evaluate invariants, dependency impact, risk, freshness, drift, contradictions and failure propagation.
+5. **Decide:** emit PASS, FAIL, HOLD, REVIEW_REQUIRED, NOT_TESTED or NOT_PROVEN with explicit reasons and evidence references.
+6. **Enforce through canonical gates:** send findings to the existing PDP, Execution Gateway, task runtime or promotion workflow. The SIECP never bypasses these services or creates grants.
+7. **Verify:** observe the actual resulting state and check that the intended denial, execution, cancellation, rollback or promotion occurred.
+8. **Record:** persist immutable findings, decisions, evidence links, policy versions and verifier identity in the canonical Evidence Ledger.
+9. **Learn safely:** update risk models and detection rules through reviewed changes; preserve historical versions and never rewrite prior evidence.
+
+Scheduled reconciliation MUST detect missed events, event loss, clock skew, out-of-order updates and divergence between event-derived state and authoritative snapshots. Event streams are signals, not the sole source of truth.
+
+### 20.4 Mandatory global invariants
+
+The SIECP MUST continuously evaluate at least these invariants:
+
+- **Single authority:** exactly one approved canonical authority exists for each responsibility.
+- **No phantom execution:** no action is considered executable without a resolvable implementation, adapter, contract and runtime path.
+- **Authorization binding:** every side effect is bound to a current server-side authorization decision and any required human approval.
+- **Least privilege:** effective permissions do not exceed the approved task and resource scope, including through delegation.
+- **Data lineage:** every material claim can be traced to its source or explicitly marked UNKNOWN / NOT_PROVEN.
+- **Evidence binding:** proof is bound to the exact source, build, configuration and execution being evaluated.
+- **Independent verification:** a component cannot independently verify its own claims merely by emitting a status.
+- **Change safety:** material changes have impact analysis, regression evidence and a recovery path.
+- **Recoverability:** critical state can be restored or rolled back through a tested procedure.
+- **Benchmark comparability:** claimed improvements use comparable, reproducible baselines and raw measurements.
+- **Tenant isolation:** no cross-tenant data, task, cache, artifact, identity or evidence leakage is permitted.
+- **Fail-closed integrity:** missing or contradictory critical assurance data cannot silently become PASS.
+- **No self-elevation:** no model, agent, generated artifact or SIECP module can change its own authority.
+- **Audit continuity:** findings, denials, failures, overrides and recovery actions remain traceable and tamper-evident.
+
+Each invariant must have an owner, machine-checkable predicate where feasible, evaluation frequency, severity, evidence requirements, remediation path and test suite. An invariant that cannot yet be evaluated must be explicitly NOT_TESTED, not silently omitted.
+
+### 20.5 Assurance result contract
+
+Define a versioned, schema-validated result. At minimum:
+
+```ts
+type AssuranceState =
+  | "PASS"
+  | "FAIL"
+  | "HOLD"
+  | "REVIEW_REQUIRED"
+  | "NOT_TESTED"
+  | "NOT_PROVEN";
+
+interface SovereignAssuranceResult {
+  schemaVersion: string;
+  assessmentId: string;
+  subject: {
+    type: "system" | "domain" | "capability" | "action" |
+          "task" | "build" | "artifact" | "change" | "provider";
+    id: string;
+    version?: string;
+    digest?: string;
+  };
+  evaluatedAt: string;
+  evaluator: { serviceId: string; version: string; identityRef: string };
+  scope: { tenantRef?: string; environment: string; policyVersion: string };
+  dimensions: Array<{
+    invariantId: string;
+    state: AssuranceState;
+    severity: "INFO" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+    reasonCodes: string[];
+    evidenceRefs: string[];
+    observedAt: string;
+    validUntil?: string;
+    remediationRef?: string;
+  }>;
+  aggregate: {
+    state: AssuranceState;
+    blockingInvariantIds: string[];
+    notTestedInvariantIds: string[];
+  };
+  provenance: {
+    sourceRevision: string;
+    configurationDigest: string;
+    rulesetDigest: string;
+    inputSnapshotRefs: string[];
+  };
+}
+```
+
+Contract rules:
+- Validate every result at ingestion and before enforcement.
+- Reject unknown critical fields only according to an explicit schema-version compatibility policy; never silently reinterpret them.
+- Require stable reason codes and evidence references for FAIL, HOLD and REVIEW_REQUIRED.
+- Expire time-sensitive assessments; a formerly valid PASS cannot authorize a later operation after its validity window or relevant state changes.
+- Aggregate state MUST preserve the most restrictive applicable state. A critical FAIL or HOLD cannot be averaged away by passing dimensions.
+- An aggregate PASS means only that the listed checks passed within the declared scope and time. It is not a universal safety guarantee or an execution grant.
+
+### 20.6 Gate integration and decision semantics
+
+The SIECP integrates at these points without replacing canonical authorities:
+
+- **Before planning:** architecture, capability and source-readiness assessment.
+- **Before authorization:** provide integrity findings to the canonical PDP; the PDP alone decides.
+- **Immediately before execution:** re-check grant freshness, target binding, executor digest, policy version and stop state.
+- **During execution:** monitor bounded resource use, task state, policy revocation and safety signals.
+- **After execution:** verify output, side effects, evidence completeness and expected postconditions.
+- **Before promotion:** require change-impact, regression, provenance, independent verification and human approval gates as applicable.
+- **After recovery:** verify restored state and record residual damage or incomplete compensation.
+
+Decision semantics:
+- PASS: the evaluated checks passed in the stated scope and validity window; other canonical gates still apply.
+- FAIL: an invariant was demonstrably violated; block the affected progression.
+- HOLD: evidence is missing, stale, contradictory or inconclusive for a required control; block high-risk progression.
+- REVIEW_REQUIRED: a human decision is required; no implied approval.
+- NOT_TESTED: no valid test or observation exists.
+- NOT_PROVEN: evidence is insufficient to support the claim.
+
+No manual override may erase a finding. A permitted risk acceptance must be a separate, authenticated, scoped, expiring and auditable governance record; it cannot override statutory requirements, hard safety constraints or a policy rule designated non-overridable.
+
+### 20.7 Telemetry, drift detection and operational requirements
+
+- Instrument assessment and gate transitions using OpenTelemetry semantic conventions.
+- Correlate task, capability, change, policy decision, approval, execution, verifier and evidence identifiers without exposing secrets or raw sensitive payloads.
+- Use bounded-cardinality metric dimensions; place high-cardinality identifiers in traces or protected logs where appropriate.
+- Monitor assessment freshness, reconciliation lag, event loss, false-positive/false-negative rates, unresolved critical findings, gate latency and control-plane availability.
+- Define SLOs and alert thresholds only after collecting a baseline; do not invent targets without workload evidence.
+- Protect the SIECP itself with least-privilege identities, signed/versioned rulesets, change review, isolated tests, tamper-evident audit and a separately controlled emergency-stop path.
+- Prevent recursive self-monitoring from being treated as independent assurance. Critical SIECP controls require external or separately administered verification.
+- Ensure telemetry failure cannot silently convert a required control into PASS.
+
+### 20.8 Adversarial and fault-injection test matrix
+
+Add automated tests for at least:
+
+1. Two active kernels or registries claim canonical authority.
+2. Registry and executor versions diverge between planning and execution.
+3. Capability manifest exists but its implementation or adapter is absent.
+4. Client-supplied actor, tenant, role or approval conflicts with authenticated context.
+5. Approval is expired, revoked, replayed or bound to a different target.
+6. Agent delegation attempts privilege amplification or loses principal attribution.
+7. Source data is stale, poisoned, synthetic or missing lineage.
+8. Evidence digest matches but the attestation, source revision or execution context does not.
+9. A verifier attempts to verify its own output or shares the same trust boundary as the producer.
+10. A change improves one domain while silently breaking a dependent capability.
+11. Event loss, duplication, reordering or clock skew creates a false healthy state.
+12. Emergency stop fails to cancel queued work or suspend active workers.
+13. Rollback is declared successful while persistent state remains inconsistent.
+14. Benchmark results change due to workload, environment or dataset mismatch.
+15. SIECP is unavailable, compromised, stale or returns malformed output.
+16. A model-generated proposal attempts to change policy, authority maps, rulesets or evidence.
+17. A tenant boundary is crossed through cache, task, artifact, telemetry or evidence references.
+18. A manual risk acceptance is expired, overbroad or used to override a non-overridable rule.
+
+For every negative test, verify both the expected gate result and the absence of unauthorized side effects. Include concurrency, race, replay, recovery and chaos tests in isolated environments.
+
+### 20.9 Implementation sequence
+
+**SIECP-0 — Discovery and authority map**
+- Inventory actual canonical authorities and their call paths.
+- Produce an authority register and duplicate-authority findings.
+- Do not modify runtime behavior until the source map is reviewed.
+
+**SIECP-1 — Read-only integrity observer**
+- Consume existing registry, task, policy and evidence events.
+- Implement schema validation, reconciliation and findings.
+- Persist findings through the canonical Evidence Ledger.
+- Expose read-only APIs and command-center views.
+- No enforcement side effects in this stage.
+
+**SIECP-2 — Capability/executor and authorization reconciliation**
+- Resolve every audited action to implementation, adapter, contract, policy and tests.
+- Add pre-execution consistency checks through the existing Execution Gateway.
+- Verify zero side effects on denial and stale-grant rejection.
+
+**SIECP-3 — Evidence, provenance and independent verification**
+- Bind attestations to source/build/configuration and task evidence.
+- Add independent verifier adapters and explicit NOT_PROVEN outcomes.
+- Repair false-positive maturity promotion, including the MB015 findings.
+
+**SIECP-4 — Change impact and resilience assurance**
+- Add dependency-closure analysis, regression selection and rollback verification.
+- Exercise event-loss recovery, emergency stop, backup restore and compensation.
+
+**SIECP-5 — Controlled evolution and benchmark integrity**
+- Add candidate impact analysis, ablation-based synergy evaluation and reproducible benchmarks.
+- Keep all generated improvements as proposals until canonical review and promotion.
+
+**SIECP-6 — Independent assurance review**
+- Re-run adversarial tests from a separate process or reviewer.
+- Verify SIECP controls, ruleset provenance, evidence integrity and residual risks.
+- Publish an assurance report with PASS / FAIL / NOT_TESTED / NOT_PROVEN per invariant.
+- Do not self-certify the control plane.
+
+Each stage must deliver source paths, contracts, migration notes, raw tests, evidence references, known limitations and rollback instructions. Continue only after explicit acceptance of the previous stage.
+
+### 20.10 Required SIECP deliverables
+
+Every SIECP build must produce:
+
+- canonical authority register and architecture graph;
+- capability-to-executor reconciliation matrix;
+- invariant catalogue with owners and evaluation status;
+- assurance result schema and compatibility policy;
+- threat/control/test/telemetry mapping;
+- change-impact and dependency-closure report;
+- data freshness and provenance report;
+- evidence and attestation verification report;
+- resilience, emergency-stop and rollback exercise results;
+- benchmark integrity report with raw measurements;
+- unresolved findings and risk-acceptance register;
+- implementation diff, test logs, provenance and rollback plan.
+
+**SIECP acceptance rule:** the control plane is not considered implemented because a dashboard, score, registry or assessment schema exists. It is implemented only when its observers are wired to real authoritative events and snapshots, its invariants are exercised by tests, its findings reach the canonical gates, denial produces zero unauthorized side effects, and its own critical controls are independently checked.
+
+**Final SIECP principle:** NEXUS must continuously demonstrate the coherence of what it claims, the authority of what it executes, the provenance of what it knows, the integrity of what it changes and the recoverability of what it operates. The control plane may expose uncertainty and stop unsafe progression; it must never manufacture certainty or authority.
