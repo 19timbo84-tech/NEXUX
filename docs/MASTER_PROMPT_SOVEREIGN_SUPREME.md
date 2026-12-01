@@ -734,10 +734,96 @@ Use these as research starting points, not as substitutes for implementation or 
 - NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework
 - NIST Generative AI Profile (AI 600-1): https://doi.org/10.6028/NIST.AI.600-1
 - OWASP GenAI Security Project: https://genai.owasp.org/
-- OWASP Top 10 for Agentic Applications: https://genai.owasp.org/
+- OWASP Top 10 for Agentic Applications 2026: https://genai.owasp.org/top-10-for-agentic-applications-2026/
 - SLSA specification (current version): https://slsa.dev/spec/v1.2/
-- SLSA build provenance: https://slsa.dev/spec/v1.2/provenance
+- SLSA Build Provenance (v1.2): https://slsa.dev/spec/v1.2/build-provenance
 - OpenTelemetry: https://opentelemetry.io/docs/
 - GitHub Actions security hardening: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
 
 Record the version, publication date and applicability of each external standard in the build's research manifest.
+
+---
+
+## 19. VERIFIED EXTERNAL RESEARCH ADDENDUM — 2026-11-30
+
+This addendum records external standards checked for this directive. It does not certify NEXUS compliance or imply that any control is already implemented.
+
+### NIST AI Risk Management Framework
+
+- The NIST AI RMF 1.0 remains a reference framework; NIST states that it is being revised.
+- NIST published the Generative AI Profile AI 600-1 on July 26, 2024; the NIST publication page shows an update on April 8, 2026.
+- NIST announced a concept note on April 7, 2026 for a profile on trustworthy AI in critical infrastructure.
+
+Implementation requirement:
+- Keep a versioned mapping from NEXUS components and use cases to GOVERN / MAP / MEASURE / MANAGE outcomes.
+- Record the exact framework/profile version, publication date, mapping owner, evidence, residual risk and review date.
+- Do not claim formal NIST certification or compliance merely from a crosswalk.
+
+Official sources:
+- https://www.nist.gov/itl/ai-risk-management-framework
+- https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+- https://doi.org/10.6028/NIST.AI.600-1
+
+### OWASP Top 10 for Agentic Applications 2026
+
+Use the 2026 edition as a threat-discovery input. Its ten risk categories include:
+- ASI01 Agent Goal Hijack
+- ASI02 Tool Misuse and Exploitation
+- ASI03 Identity and Privilege Abuse
+- ASI04 Agentic Supply Chain Vulnerabilities
+- ASI05 Unexpected Code Execution (RCE)
+- ASI06 Memory and Context Poisoning
+- ASI07 Insecure Inter-Agent Communication
+- ASI08 Cascading Failures
+- ASI09 Human-Agent Trust Exploitation
+- ASI10 Rogue Agents
+
+Implementation requirement:
+- Map each applicable category to a NEXUS trust boundary, concrete preventive/detective control, adversarial test, telemetry signal, accountable owner and residual risk.
+- Add explicit least-agency review: do not deploy an agent or grant a tool when a deterministic function or read-only workflow is sufficient.
+- For every tool call, bind authenticated principal, task, capability, target, scope, policy decision, approval, expiry and evidence correlation ID.
+- Test both denial and zero unauthorized side effects.
+
+Official source:
+- https://genai.owasp.org/top-10-for-agentic-applications-2026/
+
+### SLSA v1.2
+
+The official SLSA site identifies v1.2 as the approved current specification, including Build and Source tracks and recommended attestation formats.
+
+Implementation requirement:
+- Generate provenance for release artifacts and verify it before promotion.
+- Bind artifact digest to source revision, build definition, builder identity, dependencies and relevant build parameters.
+- Store attestations separately from the artifact and verify their authenticity and subject digest.
+- Select a target SLSA level only after mapping each requirement to implemented controls and independently checkable evidence.
+- Do not treat a SHA-256 digest alone as provenance or proof of a trustworthy build.
+
+Official sources:
+- https://slsa.dev/spec/v1.2/
+- https://slsa.dev/spec/v1.2/build-provenance
+
+### OpenTelemetry
+
+OpenTelemetry Semantic Conventions standardize common names and attributes for traces, metrics, logs, profiles and resources.
+
+Implementation requirement:
+- Establish shared resource attributes for service name/version, deployment environment, tenant-safe correlation, build revision and runtime identity.
+- Define trace spans for objective compilation, planning, policy decision, approval, execution, verification and evidence persistence.
+- Use bounded-cardinality metric labels; never place secrets, raw personal data or unbounded user-controlled values in metric dimensions.
+- Correlate logs, traces, task IDs and evidence IDs without leaking sensitive payloads.
+- Document sampling, retention, access control and telemetry failure behavior.
+
+Official sources:
+- https://opentelemetry.io/docs/concepts/semantic-conventions/
+- https://opentelemetry.io/docs/specs/semconv/general/
+
+### Research freshness and change control
+
+At every master build:
+1. Re-check the official standards pages for current versions and status.
+2. Record retrieval date, version, publication/update date and source URL.
+3. Identify which requirements changed since the previous build.
+4. Update the NEXUS control mapping and regression tests.
+5. Preserve old mappings for audit; do not silently rewrite historical certification records.
+
+**Research status:** official reference pages checked on 2026-11-30. This is a standards review, not an implementation audit or certification.
